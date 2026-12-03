@@ -468,9 +468,6 @@ importers:
       expo:
         specifier: 'catalog:'
         version: 56.0.4(@babel/core@7.29.0(supports-color@8.1.1))(@expo/dom-webview@56.0.5)(react-native@0.85.3(@babel/core@7.29.0(supports-color@8.1.1))(@react-native/jest-preset@0.85.3(@babel/core@7.29.0(supports-color@8.1.1))(react@19.2.3)(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3)(supports-color@8.1.1)(typescript@5.9.3)
-      glob:
-        specifier: ^11.0.3
-        version: 11.1.0
     devDependencies:
       '@expo/config-plugins':
         specifier: 'catalog:'
