@@ -27,9 +27,6 @@
     "test": "jest",
     "prepublishOnly": "pnpm run clean && pnpm run build"
   },
-  "dependencies": {
-    "glob": "^11.0.3"
-  },
   "devDependencies": {
     "@expo/config-plugins": "catalog:",
     "jest": "catalog:"

@@ -1,6 +1,5 @@
 import { mergeContents, MergeResults } from '@expo/config-plugins/build/utils/generateCode';
 import { type ConfigPlugin, InfoPlist, withDangerousMod, withInfoPlist } from 'expo/config-plugins';
-import { globSync } from 'glob';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
@@ -61,10 +60,23 @@ export const withBranchIOS: ConfigPlugin<ConfigData> = (config, data) => {
         return config;
       }
 
-      const [using] = globSync('*-Bridging-Header.h', {
-        absolute: true,
-        cwd: path.join(config.modRequest.platformProjectRoot, config.modRequest.projectName!),
-      });
+      const projectDir = path.join(
+        config.modRequest.platformProjectRoot,
+        config.modRequest.projectName!
+      );
+      const entries = fs.existsSync(projectDir)
+        ? await fs.promises.readdir(projectDir, { withFileTypes: true })
+        : [];
+      const bridgingHeader = entries
+        .filter(
+          (entry) =>
+            !entry.isDirectory() &&
+            !entry.name.startsWith('.') &&
+            entry.name.endsWith('-Bridging-Header.h')
+        )
+        .map((entry) => entry.name)
+        .sort()[0];
+      const using = bridgingHeader ? path.join(projectDir, bridgingHeader) : undefined;
 
       if (!using) {
         throw new Error(
